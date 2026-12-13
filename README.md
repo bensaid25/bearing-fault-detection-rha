@@ -116,10 +116,17 @@ No model chose the wrong pipeline. Zero failures in 60 calls does not mean the f
 │   ├── inference_ims.py
 │   ├── inference_sensor.py
 │   └── schemas.py
-├── agents/                  # Supervisor + specialised agents, LangGraph orchestration
-│   ├── rules.py             # key-based routing rules (deterministic routing)
-│   ├── graph.py             # LangGraph graph
-│   └── llm_client.py        # Ollama tool-calling wrapper (optional LLM fallback)
+├── agents/
+│   ├── supervisor.py            # orchestrator: checks compatibility, picks agents
+│   ├── ingestion_agent.py       # receives and validates sensor data
+│   ├── signal_agent.py          # windowing + feature extraction
+│   ├── anomaly_agent.py         # Isolation Forest anomaly detection
+│   ├── classification_agent.py  # CWRU fault classification
+│   ├── rul_agent.py             # RUL prediction
+│   ├── advisor_agent.py         # explanations + recommendations
+│   ├── rules.py                 # deterministic routing rules
+│   ├── graph.py                 # LangGraph graph
+│   └── llm_client.py            # optional Ollama fallback
 ├── frontend/                # Streamlit dashboard
 ├── IoT equipments/          # ESP32 firmware, MPU6050 wiring, MQTT publishing
 ├── integration_material/    # Real hardware setup (components, wiring docs, photos)
